@@ -7,6 +7,7 @@ namespace App\Repositories;
 use App\Contracts\Repositories\ProductRepository as ProductRepositoryContract;
 use App\Models\Product;
 use App\Repositories\Dto\Product\Filter;
+use App\Services\Dto\Product\CreateInput;
 use App\Services\Dto\Product\ListInput;
 use App\Utils\Dto\Sort;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,9 +15,13 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class ProductRepository implements ProductRepositoryContract
 {
-    public function create(array $data): Product
+    public function create(CreateInput $input): Product
     {
-        return Product::query()->create($data);
+        return Product::query()->create([
+            'name' => $input->name,
+            'price' => $input->price,
+            'category_id' => $input->categoryId
+        ]);
     }
 
     public function paginateByInput(ListInput $input): LengthAwarePaginator

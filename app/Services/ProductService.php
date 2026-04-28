@@ -8,7 +8,9 @@ use __PHP_Incomplete_Class;
 use App\Contracts\Repositories\ProductRepository;
 use App\Contracts\Services\ProductCacheService;
 use App\Contracts\Services\ProductService as ProductServiceContract;
+use App\Events\Product\ProductMutatedEvent;
 use App\Models\Product;
+use App\Services\Dto\Product\CreateInput;
 use App\Services\Dto\Product\ListInput;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -19,9 +21,12 @@ class ProductService implements ProductServiceContract
         private readonly ProductCacheService $cacheService
     ) {}
 
-    public function create(array $data): Product
+    public function create(CreateInput $input): Product
     {
-        return $this->repository->create($data);
+        $res = $this->repository->create($input);
+        event(new ProductMutatedEvent());
+
+        return $res;
     }
 
     public function paginateByInput(ListInput $input): LengthAwarePaginator

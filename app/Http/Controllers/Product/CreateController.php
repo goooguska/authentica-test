@@ -7,16 +7,16 @@ namespace App\Http\Controllers\Product;
 use App\Contracts\Services\ProductService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Product\CreateRequest;
-use Illuminate\Http\JsonResponse;
+use App\Http\Resources\Product\ProductResource;
 
 class CreateController extends Controller
 {
     public function __construct(private readonly ProductService $productService) {}
 
-    public function __invoke(CreateRequest $request): JsonResponse
+    public function __invoke(CreateRequest $request): ProductResource
     {
-        $this->productService->create($request->getData());
+       $product = $this->productService->create($request->getInput());
 
-        return new JsonResponse(['success' => true]);
+       return new ProductResource($product);
     }
 }

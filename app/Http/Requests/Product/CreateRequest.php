@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Product;
 
 use App\Http\Requests\BaseRequest;
+use App\Services\Dto\Product\CreateInput;
 
 class CreateRequest extends BaseRequest
 {
@@ -17,19 +18,12 @@ class CreateRequest extends BaseRequest
         ];
     }
 
-    /**
-     * @return  array{
-     *     name: string,
-     *     price: float,
-     *     categoryId: int
-     * }
-     */
-    public function getData(): array
+    public function getInput(): CreateInput
     {
-        return [
-            'name' => $this->input('name'),
-            'price' => $this->input('price'),
-            'category_id' => $this->input('category_id'),
-        ];
+        return new CreateInput(
+            name: $this->input('name'),
+            price: $this->input('price'),
+            categoryId: $this->input('category_id'),
+        );
     }
 }
