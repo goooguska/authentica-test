@@ -29,5 +29,6 @@ class AppServiceProvider extends ServiceProvider
     private function registerServices(): void
     {
         $this->app->bind(ServicesContract\ProductService::class, Services\ProductService::class);
+        $this->app->bind(ServicesContract\ProductCacheService::class, Services\ProductCacheService::class);
     }
 }

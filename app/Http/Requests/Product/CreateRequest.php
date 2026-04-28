@@ -13,7 +13,7 @@ class CreateRequest extends BaseRequest
         return [
             'name' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'categoryId' => ['nullable', 'exists:categories,id'],
+            'category_id' => ['nullable', 'exists:categories,id'],
         ];
     }
 
@@ -29,7 +29,7 @@ class CreateRequest extends BaseRequest
         return [
             'name' => $this->input('name'),
             'price' => $this->input('price'),
-            'categoryId' => $this->input('categoryId'),
+            'category_id' => $this->input('category_id'),
         ];
     }
 }

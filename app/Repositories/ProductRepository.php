@@ -6,15 +6,61 @@ namespace App\Repositories;
 
 use App\Contracts\Repositories\ProductRepository as ProductRepositoryContract;
 use App\Models\Product;
+use App\Repositories\Dto\Product\Filter;
+use App\Services\Dto\Product\ListInput;
+use App\Utils\Dto\Sort;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class ProductRepository implements ProductRepositoryContract
 {
     public function create(array $data): Product
     {
-        return Product::query()->create([
-            'name' => $data['name'],
-            'price' => $data['price'],
-            'category_id' => $data['categoryId'],
-        ]);
+        return Product::query()->create($data);
+    }
+
+    public function paginateByInput(ListInput $input): LengthAwarePaginator
+    {
+        $baseQuery = Product::query();
+
+        $this->applyFilters($baseQuery, $input->filter);
+        $this->applySort($baseQuery, $input->sort);
+
+        return $baseQuery->paginate(perPage: $input->pagination->perPage, page: $input->pagination->page);
+    }
+
+    private function applyFilters(Builder $query, Filter $filter): void
+    {
+        if ($filter->categoryId !== null) {
+            $query->where('category_id', $filter->categoryId);
+        }
+
+        if ($filter->priceMin !== null) {
+            $query->where('price', '>=', $filter->priceMin);
+        }
+
+        if ($filter->priceMax !== null) {
+            $query->where('price', '<=', $filter->priceMax);
+        }
+
+        if ($filter->query !== null) {
+            $query->where('name', 'like', "%$filter->query%");
+        }
+    }
+
+    private function applySort(Builder $builder, Sort $sort): Builder
+    {
+        $allowed = [
+            'created_at' => 'created_at',
+            'price' => 'price',
+        ];
+
+        foreach ($sort as $param => $direction) {
+            if (isset($allowed[$param])) {
+                $builder->orderBy($allowed[$param], $direction);
+            }
+        }
+
+        return $builder;
     }
 }
