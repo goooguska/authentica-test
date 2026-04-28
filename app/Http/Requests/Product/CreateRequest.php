@@ -14,7 +14,7 @@ class CreateRequest extends BaseRequest
         return [
             'name' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'category_id' => ['nullable', 'exists:categories,id'],
+            'category_id' => ['required', 'exists:categories,id'],
         ];
     }
 
