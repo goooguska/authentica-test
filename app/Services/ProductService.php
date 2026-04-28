@@ -12,6 +12,7 @@ use App\Events\Product\ProductMutatedEvent;
 use App\Models\Product;
 use App\Services\Dto\Product\CreateInput;
 use App\Services\Dto\Product\ListInput;
+use App\Services\Dto\Product\UpdateInput;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ProductService implements ProductServiceContract
@@ -24,6 +25,14 @@ class ProductService implements ProductServiceContract
     public function create(CreateInput $input): Product
     {
         $res = $this->repository->create($input);
+        event(new ProductMutatedEvent());
+
+        return $res;
+    }
+
+    public function update(UpdateInput $input): Product
+    {
+        $res = $this->repository->update($input);
         event(new ProductMutatedEvent());
 
         return $res;

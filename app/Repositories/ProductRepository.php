@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Repositories\Dto\Product\Filter;
 use App\Services\Dto\Product\CreateInput;
 use App\Services\Dto\Product\ListInput;
+use App\Services\Dto\Product\UpdateInput;
 use App\Utils\Dto\Sort;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -22,6 +23,19 @@ class ProductRepository implements ProductRepositoryContract
             'price' => $input->price,
             'category_id' => $input->categoryId
         ]);
+    }
+
+    public function update(UpdateInput $input): Product
+    {
+        $product = Product::query()->findOrFail($input->id);
+
+        $product->update([
+            'name' => $input->name,
+            'price' => $input->price,
+            'category_id' => $input->categoryId,
+        ]);
+
+        return $product->fresh();
     }
 
     public function paginateByInput(ListInput $input): LengthAwarePaginator
