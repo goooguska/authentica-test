@@ -8,7 +8,7 @@ use App\Repositories\Dto\Product\Filter;
 use App\Utils\Dto\Pagination;
 use App\Utils\Dto\Sort;
 
-final class CreateInput
+class CreateInput
 {
     public function __construct(
         public readonly string $name,
