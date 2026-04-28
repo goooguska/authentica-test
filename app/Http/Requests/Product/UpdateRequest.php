@@ -19,10 +19,10 @@ class UpdateRequest extends BaseRequest
         ];
     }
 
-    public function getInput(string $programId): UpdateInput
+    public function getInput(int $productId): UpdateInput
     {
         return new UpdateInput(
-            id: $programId,
+            id: $productId,
             name: $this->input('name'),
             price: $this->input('price'),
             categoryId: $this->input('category_id'),

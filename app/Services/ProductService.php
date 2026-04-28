@@ -38,6 +38,14 @@ class ProductService implements ProductServiceContract
         return $res;
     }
 
+    public function delete(int $productId): bool
+    {
+        $res = $this->repository->delete($productId);
+        event(new ProductMutatedEvent());
+
+        return $res;
+    }
+
     public function paginateByInput(ListInput $input): LengthAwarePaginator
     {
         $key = $this->cacheService->getCacheListKey();

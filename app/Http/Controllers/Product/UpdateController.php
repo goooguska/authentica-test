@@ -14,7 +14,7 @@ class UpdateController extends Controller
 {
     public function __construct(private readonly ProductService $productService) {}
 
-    public function __invoke(UpdateRequest $request, string $productId): ProductResource
+    public function __invoke(UpdateRequest $request, int $productId): ProductResource
     {
        $product = $this->productService->update($request->getInput($productId));
 

@@ -38,6 +38,11 @@ class ProductRepository implements ProductRepositoryContract
         return $product->fresh();
     }
 
+    public function delete(int $productId): bool
+    {
+        return (bool) Product::query()->where('id', $productId)->delete();
+    }
+
     public function paginateByInput(ListInput $input): LengthAwarePaginator
     {
         $baseQuery = Product::query()->with(['category']);

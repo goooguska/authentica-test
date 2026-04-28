@@ -16,5 +16,7 @@ interface ProductService
 
     public function update(UpdateInput $input): Product;
 
+    public function delete(int $productId): bool;
+
     public function paginateByInput(ListInput $input): LengthAwarePaginator;
 }
