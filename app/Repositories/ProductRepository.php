@@ -26,7 +26,7 @@ class ProductRepository implements ProductRepositoryContract
 
     public function paginateByInput(ListInput $input): LengthAwarePaginator
     {
-        $baseQuery = Product::query();
+        $baseQuery = Product::query()->with(['category']);
 
         $this->applyFilters($baseQuery, $input->filter);
         $this->applySort($baseQuery, $input->sort);
